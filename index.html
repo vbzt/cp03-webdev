@@ -3,48 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cadastro de Livros</title>
+  <title>Acervo - Sistema de Livros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <section id="login-section" class="card">
-      <h1>Login</h1>
+  <div id="screen-login" class="screen">
+    <div class="login-bg">
+      <div class="login-grain"></div>
+      <div class="login-lines"></div>
+    </div>
+
+    <section id="login-section" class="login-card" aria-labelledby="login-title">
+      <span class="login-tag">Sistema de Cadastro</span>
+      <h1 id="login-title" class="login-title">Acervo</h1>
+      <p class="login-sub">Faça login para acessar a biblioteca</p>
+
       <form id="login-form">
-        <label for="username">Usuário</label>
-        <input type="text" id="username" name="username" autocomplete="username">
+        <div class="field-group">
+          <label for="username" class="field-label">Usuário</label>
+          <input type="text" id="username" name="username" class="field-input" placeholder="seu usuário" autocomplete="username">
+        </div>
 
-        <label for="password">Senha</label>
-        <input type="password" id="password" name="password" autocomplete="current-password">
+        <div class="field-group">
+          <label for="password" class="field-label">Senha</label>
+          <input type="password" id="password" name="password" class="field-input" placeholder="sua senha" autocomplete="current-password">
+        </div>
 
-        <button type="submit">Entrar</button>
+        <p id="login-error" class="error-msg" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">Entrar</button>
       </form>
-      <p id="login-error" class="error-message"></p>
     </section>
+  </div>
 
-    <section id="list-section" class="card hidden">
-      <h2>Lista de Livros</h2>
-
-      <div class="actions">
-        <div class="group">
-          <label for="book-input">Nome do livro</label>
-          <input type="text" id="book-input" placeholder="Digite um livro">
-          <button id="add-end-btn" type="button">Adicionar no final</button>
-          <button id="add-start-btn" type="button">Adicionar no início</button>
-        </div>
-
-        <div class="group">
-          <label for="index-input">Índice</label>
-          <input type="number" id="index-input" min="0" placeholder="Ex: 1">
-          <button id="edit-btn" type="button">Editar por índice</button>
-          <button id="remove-btn" type="button">Remover por índice</button>
-        </div>
+  <div id="screen-list" class="screen">
+    <header class="app-header">
+      <div class="header-left">
+        <span class="header-tag">Acervo</span>
+        <h2 id="list-title" class="header-title">Biblioteca</h2>
       </div>
+      <div class="header-right">
+        <button class="btn-primary" id="logout-btn">Sair</button>
+      </div>
+    </header>
 
-      <p id="list-error" class="error-message"></p>
-      <ul id="book-list"></ul>
-    </section>
-  </main>
+    <main class="app-main">
+      <section id="list-section" aria-labelledby="list-title">
+        <section class="controls-section" aria-label="Controles do acervo">
+          <div class="add-controls">
+            <div class="add-field-wrap">
+              <label for="book-input" class="field-label">Nome do livro</label>
+              <input type="text" id="book-input" class="field-input" placeholder="Digite um livro">
+            </div>
+
+            <div class="add-buttons">
+              <button id="add-end-btn" type="button" class="btn-secondary">+ Final</button>
+              <button id="add-start-btn" type="button" class="btn-secondary">+ Início</button>
+            </div>
+          </div>
+
+          <div class="add-controls">
+            <div class="add-field-wrap">
+              <label for="index-input" class="field-label">Índice</label>
+              <input type="number" id="index-input" class="field-input" min="0" placeholder="Ex: 1">
+            </div>
+
+            <div class="add-buttons">
+              <button id="edit-btn" type="button" class="btn-secondary">Editar</button>
+              <button id="remove-btn" type="button" class="btn-secondary">Remover</button>
+            </div>
+          </div>
+
+          <p id="list-error" class="error-msg" aria-live="polite"></p>
+        </section>
+
+        <section class="list-section">
+          <div class="list-meta">
+            <span id="list-count" class="list-count">0 livros</span>
+          </div>
+          <ul id="book-list" class="book-list"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>

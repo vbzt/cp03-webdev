@@ -15,8 +15,8 @@ function clearMessage(elementId) {
 }
 
 function showListScreen() {
-  getElementById("login-section").classList.add("hidden");
-  getElementById("list-section").classList.remove("hidden");
+  getElementById("screen-login").style.display = "none";
+  getElementById("screen-list").style.display = "block";
 }
 
 function isEmptyValue(value) {
@@ -25,11 +25,25 @@ function isEmptyValue(value) {
 
 function renderBookList() {
   const bookListElement = getElementById("book-list");
+  const listCountElement = getElementById("list-count");
   bookListElement.innerHTML = "";
+
+  listCountElement.textContent = books.length === 1 ? "1 livro" : books.length + " livros";
 
   books.forEach(function renderItem(book, index) {
     const listItem = document.createElement("li");
-    listItem.textContent = index + " - " + book;
+    const indexElement = document.createElement("span");
+    const titleElement = document.createElement("span");
+
+    listItem.className = "book-item";
+    indexElement.className = "book-index";
+    titleElement.className = "book-title";
+
+    indexElement.textContent = index + " -";
+    titleElement.textContent = book;
+
+    listItem.appendChild(indexElement);
+    listItem.appendChild(titleElement);
     bookListElement.appendChild(listItem);
   });
 }
@@ -53,6 +67,11 @@ function handleLoginSubmit(event) {
 
   showListScreen();
   renderBookList();
+}
+
+function handleLogout(){ 
+  getElementById("screen-login").style.display = "flex";
+  getElementById("screen-list").style.display = "none";
 }
 
 function getBookInputValue() {
@@ -145,6 +164,7 @@ function removeBookByIndex() {
 
 function attachEventListeners() {
   getElementById("login-form").addEventListener("submit", handleLoginSubmit);
+  getElementById("logout-btn").addEventListener("click", handleLogout)
   getElementById("add-end-btn").addEventListener("click", addBookToEnd);
   getElementById("add-start-btn").addEventListener("click", addBookToStart);
   getElementById("edit-btn").addEventListener("click", editBookByIndex);
