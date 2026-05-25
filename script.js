@@ -1,159 +1,145 @@
-const validUsername = "aluno";
-const validPassword = "fiap2025";
-const books = ["Dom Casmurro", "1984", "O Pequeno Príncipe"];
+// Declaração de variáveis globais
+let books = ["1984", "Dom Quixote", "O Senhor dos Anéis"];
 
-function getElementById(id) {
-  return document.getElementById(id);
+// ==========================================
+// FUNÇÕES DE UI E MENSAGENS DE ERRO
+// ==========================================
+function showLoginError(message) {
+    document.getElementById('login-error').innerText = message;
 }
 
-function showMessage(elementId, message) {
-  getElementById(elementId).textContent = message;
+function showAppError(message) {
+    document.getElementById('app-error').innerText = message;
 }
 
-function clearMessage(elementId) {
-  showMessage(elementId, "");
+function clearErrors() {
+    showLoginError("");
+    showAppError("");
 }
 
-function showListScreen() {
-  getElementById("login-section").classList.add("hidden");
-  getElementById("list-section").classList.remove("hidden");
+// ==========================================
+// FUNÇÕES DE AUTENTICAÇÃO
+// ==========================================
+function handleLogin() {
+    const userElement = document.getElementById('username');
+    const passElement = document.getElementById('password');
+    const user = userElement.value.trim();
+    const pass = passElement.value.trim();
+
+    if (user === "" || pass === "") {
+        showLoginError("Por favor, preencha todos os campos.");
+        return;
+    }
+
+    if (user === "aluno" && pass === "fiap2025") {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        clearErrors();
+        userElement.value = "";
+        passElement.value = "";
+        renderBooks();
+    } else {
+        showLoginError("Credenciais inválidas. Tente novamente.");
+    }
 }
 
-function isEmptyValue(value) {
-  return value.trim() === "";
+function handleLogout() {
+    document.getElementById('app-screen').classList.add('hidden');
+    document.getElementById('login-screen').classList.remove('hidden');
+    clearErrors();
 }
 
-function renderBookList() {
-  const bookListElement = getElementById("book-list");
-  bookListElement.innerHTML = "";
+// ==========================================
+// FUNÇÕES DE CRUD
+// ==========================================
+function renderBooks() {
+    const listElement = document.getElementById('book-list');
+    listElement.innerHTML = ""; // Limpa a lista para re-renderizar
 
-  books.forEach(function renderItem(book, index) {
-    const listItem = document.createElement("li");
-    listItem.textContent = index + " - " + book;
-    bookListElement.appendChild(listItem);
-  });
+    for (let i = 0; i < books.length; i++) {
+        const li = document.createElement('li');
+        
+        const spanText = document.createElement('span');
+        spanText.innerText = books[i];
+
+        const divActions = document.createElement('div');
+        divActions.className = 'action-buttons';
+
+        const btnEdit = document.createElement('button');
+        btnEdit.innerText = "Editar";
+        btnEdit.className = "action-btn btn-edit";
+        btnEdit.onclick = function() { editBook(i); };
+
+        const btnRemove = document.createElement('button');
+        btnRemove.innerText = "Remover";
+        btnRemove.className = "action-btn btn-remove";
+        btnRemove.onclick = function() { removeBook(i); };
+
+        divActions.appendChild(btnEdit);
+        divActions.appendChild(btnRemove);
+
+        li.appendChild(spanText);
+        li.appendChild(divActions);
+
+        listElement.appendChild(li);
+    }
 }
 
-function handleLoginSubmit(event) {
-  event.preventDefault();
-  clearMessage("login-error");
+function addBookStart() {
+    const inputElement = document.getElementById('book-name');
+    const newBook = inputElement.value.trim();
 
-  const username = getElementById("username").value;
-  const password = getElementById("password").value;
+    if (newBook === "") {
+        showAppError("O nome do livro não pode ser enviado vazio.");
+        return;
+    }
 
-  if (isEmptyValue(username) || isEmptyValue(password)) {
-    showMessage("login-error", "Preencha usuário e senha.");
-    return;
-  }
-
-  if (username !== validUsername || password !== validPassword) {
-    showMessage("login-error", "Credenciais inválidas.");
-    return;
-  }
-
-  showListScreen();
-  renderBookList();
+    books.unshift(newBook);
+    inputElement.value = "";
+    clearErrors();
+    renderBooks();
 }
 
-function getBookInputValue() {
-  return getElementById("book-input").value.trim();
+function addBookEnd() {
+    const inputElement = document.getElementById('book-name');
+    const newBook = inputElement.value.trim();
+
+    if (newBook === "") {
+        showAppError("O nome do livro não pode ser enviado vazio.");
+        return;
+    }
+
+    books.push(newBook);
+    inputElement.value = "";
+    clearErrors();
+    renderBooks();
 }
 
-function clearBookInput() {
-  getElementById("book-input").value = "";
+function editBook(index) {
+    const currentName = books[index];
+    const newName = prompt("Edite o nome do livro:", currentName);
+
+    // Se newName for null (cancelou) ou vazio após trim, o valor original permanece
+    if (newName !== null && newName.trim() !== "") {
+        books[index] = newName.trim();
+        clearErrors();
+        renderBooks();
+    }
 }
 
-function getIndexInputValue() {
-  const rawValue = getElementById("index-input").value.trim();
-
-  if (rawValue === "") {
-    return null;
-  }
-
-  return Number(rawValue);
+function removeBook(index) {
+    // Remove exatamente 1 item a partir do índice fornecido, evitando remover duplicatas por valor
+    books.splice(index, 1);
+    clearErrors();
+    renderBooks();
 }
 
-function isValidIndex(index) {
-  return Number.isInteger(index) && index >= 0 && index < books.length;
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+function init() {
+    clearErrors();
 }
 
-function addBookToEnd() {
-  clearMessage("list-error");
-  const newBook = getBookInputValue();
-
-  if (isEmptyValue(newBook)) {
-    showMessage("list-error", "O nome do livro não pode ser vazio.");
-    return;
-  }
-
-  books.push(newBook);
-  clearBookInput();
-  renderBookList();
-}
-
-function addBookToStart() {
-  clearMessage("list-error");
-  const newBook = getBookInputValue();
-
-  if (isEmptyValue(newBook)) {
-    showMessage("list-error", "O nome do livro não pode ser vazio.");
-    return;
-  }
-
-  books.unshift(newBook);
-  clearBookInput();
-  renderBookList();
-}
-
-function editBookByIndex() {
-  clearMessage("list-error");
-  const index = getIndexInputValue();
-
-  if (!isValidIndex(index)) {
-    showMessage("list-error", "Informe um índice válido para editar.");
-    return;
-  }
-
-  const currentBook = books[index];
-  const editedValue = prompt("Novo valor para o item no índice " + index + ":", currentBook);
-
-  if (editedValue === null) {
-    return;
-  }
-
-  if (isEmptyValue(editedValue)) {
-    showMessage("list-error", "Edição vazia não é permitida. Item original mantido.");
-    return;
-  }
-
-  books[index] = editedValue.trim();
-  renderBookList();
-}
-
-function removeBookByIndex() {
-  clearMessage("list-error");
-  const index = getIndexInputValue();
-
-  if (!isValidIndex(index)) {
-    showMessage("list-error", "Informe um índice válido para remover.");
-    return;
-  }
-
-  books.splice(index, 1);
-  renderBookList();
-}
-
-function attachEventListeners() {
-  getElementById("login-form").addEventListener("submit", handleLoginSubmit);
-  getElementById("add-end-btn").addEventListener("click", addBookToEnd);
-  getElementById("add-start-btn").addEventListener("click", addBookToStart);
-  getElementById("edit-btn").addEventListener("click", editBookByIndex);
-  getElementById("remove-btn").addEventListener("click", removeBookByIndex);
-}
-
-function initializeApp() {
-  attachEventListeners();
-  renderBookList();
-}
-
-initializeApp();
+// Única chamada solta fora de funções para inicializar o estado da página
+init();

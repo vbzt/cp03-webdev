@@ -1,51 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cadastro de Livros</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Livros</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <section id="login-section" class="card">
-      <h1>Login</h1>
-      <form id="login-form">
-        <label for="username">Usuário</label>
-        <input type="text" id="username" name="username" autocomplete="username">
 
-        <label for="password">Senha</label>
-        <input type="password" id="password" name="password" autocomplete="current-password">
+    <div id="login-screen" class="container">
+        <h2>Acesso ao Sistema</h2>
+        <input type="text" id="username" placeholder="Usuário">
+        <input type="password" id="password" placeholder="Senha">
+        <p id="login-error" class="error-message"></p>
+        <button onclick="handleLogin()">Entrar</button>
+    </div>
 
-        <button type="submit">Entrar</button>
-      </form>
-      <p id="login-error" class="error-message"></p>
-    </section>
-
-    <section id="list-section" class="card hidden">
-      <h2>Lista de Livros</h2>
-
-      <div class="actions">
-        <div class="group">
-          <label for="book-input">Nome do livro</label>
-          <input type="text" id="book-input" placeholder="Digite um livro">
-          <button id="add-end-btn" type="button">Adicionar no final</button>
-          <button id="add-start-btn" type="button">Adicionar no início</button>
+    <div id="app-screen" class="container hidden">
+        <div class="header">
+            <h2>Meus Livros</h2>
+            <button onclick="handleLogout()" class="btn-logout">Sair</button>
         </div>
 
-        <div class="group">
-          <label for="index-input">Índice</label>
-          <input type="number" id="index-input" min="0" placeholder="Ex: 1">
-          <button id="edit-btn" type="button">Editar por índice</button>
-          <button id="remove-btn" type="button">Remover por índice</button>
+        <div class="controls">
+            <input type="text" id="book-name" placeholder="Digite o nome do livro">
+            <p id="app-error" class="error-message"></p>
+            <div class="buttons">
+                <button onclick="addBookStart()">Adicionar no Início</button>
+                <button onclick="addBookEnd()">Adicionar no Fim</button>
+            </div>
         </div>
-      </div>
 
-      <p id="list-error" class="error-message"></p>
-      <ul id="book-list"></ul>
-    </section>
-  </main>
+        <ul id="book-list"></ul>
+    </div>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
